@@ -1,0 +1,93 @@
+﻿/* RESET BÁSICO */
+* {
+    box-sizing: border-box;
+    font-family: 'Poppins', system-ui, sans-serif;
+}
+
+/* FONDO GENERAL */
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f4ece0, #e8dcc9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* CONTENEDOR */
+.reset-container {
+    background-color: #ffffff;
+    padding: 40px 35px;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    animation: fadeIn 0.5s ease;
+}
+
+    /* TÍTULO */
+    .reset-container h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #3b2f2f;
+        font-weight: 600;
+    }
+
+    /* INPUTS */
+    .reset-container input {
+        width: 100%;
+        padding: 12px 14px;
+        margin-bottom: 15px;
+        border-radius: 10px;
+        border: 1px solid #d6cbb8;
+        background-color: #faf7f2;
+        font-size: 14px;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+        .reset-container input:focus {
+            outline: none;
+            border-color: #b69a72;
+            box-shadow: 0 0 0 2px rgba(182, 154, 114, 0.25);
+        }
+
+    /* BOTÓN */
+    .reset-container button {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 12px;
+        background-color: #b69a72;
+        color: #ffffff;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s;
+    }
+
+        .reset-container button:hover {
+            background-color: #a38862;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        }
+
+/* MENSAJE */
+#msg {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 14px;
+    color: #3b2f2f;
+}
+
+/* ANIMACIÓN */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

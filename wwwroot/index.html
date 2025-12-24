@@ -1,0 +1,483 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta name="robots" content="index,follow">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/LogoDE/genfavicon-512.png" aria-label="Logo de la Página." />
+
+    <title class="title">Delicata Eleganza</title>
+    <meta name="description" content="Delicata Eleganza ofrece bijouterie, marroquinería y complementos con estilo y elegancia. Encontrá bolsos, carteras, valijas y accesorios únicos.">
+    <meta name="keywords" content="bijouterie, marroquinería, complementos, carteras, valijas, accesorios, delicata eleganza,Aros,Billeteras,Chalinas,Joyas,Cadenas,Dijes,Abanicos,Bolsos,Carteras,Bandoleras.">
+    <meta name="author" content="Jeremías Ferreyra">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preload" href="Style.css" as="style">
+    <link href="Style.css" rel="stylesheet" />
+    <link href="Style.css" rel="stylesheet" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- Font Awesome con font-display optimizado -->
+    <style>
+        @font-face {
+            font-family: 'Font Awesome 6 Free';
+            font-style: normal;
+            font-weight: 900;
+            font-display: swap;
+            src: url(https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/webfonts/fa-solid-900.woff2) format('woff2');
+        }
+
+        @font-face {
+            font-family: 'Font Awesome 6 Brands';
+            font-style: normal;
+            font-weight: 400;
+            font-display: swap;
+            src: url(https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/webfonts/fa-brands-400.woff2) format('woff2');
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" media="print" onload="this.media='all'" />
+    <script src="app.js" defer></script>
+    <style>
+        /* Bloqueo inmediato antes de cargar el CSS externo */
+        body {
+            visibility: hidden;
+            opacity: 0;
+        }
+
+            body.page-ready {
+                visibility: visible;
+                opacity: 1;
+                transition: opacity 0.3s ease;
+            }
+    </style>
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <!-- Botón hamburguesa (solo mobile) -->
+        <button class="hamburger" aria-label="Abrir menú" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- Logo -->
+        <div class="logo-box" aria-label="Logo Delicata Eleganza">
+            <div class="de-logo">DE</div>
+        </div>
+
+        <!-- Título -->
+        <h1 class="title">Delicata Eleganza</h1>
+
+        <!-- Usuario -->
+        <div class="user-box">
+            <span class="greeting" id="greeting">¡Hola Visitante!</span>
+
+            <button id="openLogin" class="user-icon" aria-label="Abrir login">
+                <i class="fa-solid fa-user"></i>
+            </button>
+
+            <button id="logoutBtn" class="logout-icon" style="display:none;" aria-label="Cerrar sesión">
+                <i class="fa-solid fa-door-open"></i>
+            </button>
+        </div>
+
+    </header>
+
+    <!-- MENÚ MOBILE -->
+    <nav class="mobile-menu" aria-hidden="true">
+        <button class="menu-close" aria-label="Cerrar menú">✕</button>
+        <div class="mobile-logo">DE</div>
+        <div class="mobile-greeting" id="mobileGreeting">¡Hola Visitante!</div>
+
+        <ul class="mobile-categories">
+            <li data-cat="todos">Todos</li>
+            <li data-cat="marroquineria">Marroquinería</li>
+            <li data-cat="bijouterie">Bijouterie</li>
+            <li data-cat="complementos">Complementos</li>
+            <li data-cat="artículos de viaje">Artículos de Viaje</li>
+        </ul>
+    </nav>
+
+
+
+    <!-- BUSCADOR -->
+    <section class="search-section">
+        <input type="search" id="searchInput" placeholder="Buscar productos..." class="search-input" aria-label="Buscar productos en la tienda">
+        <button id="btnBuscar" class="search-btn">Buscar</button>
+    </section>
+
+    <!-- CATEGORÍAS -->
+    <nav class="categories" aria-label="Categorías de productos">
+        <a href="#" data-cat="todos" class="active-cat">Todos</a>
+        <a href="#" data-cat="marroquineria">Marroquinería</a>
+        <a href="#" data-cat="bijouterie">Bijouterie</a>
+        <a href="#" data-cat="complementos">Complementos</a>
+        <a href="#" data-cat="artículos de viaje">Artículos de Viaje</a>
+    </nav>
+
+    <!-- CONTENEDORES -->
+    <main>
+        <section id="contenedor-productos" class="grid-productos"></section>
+    </main>
+    <button id="btnVerMas" class="ver-mas-btn">Ver más</button>
+
+    <!-- ======================= MODAL PRODUCTO ======================= -->
+    <div id="modalProducto" class="modal" aria-hidden="true" role="dialog">
+        <div class="modal-content">
+            <button class="close" id="modalClose" aria-label="Cerrar modal">&times;</button>
+
+            <div class="modal-img-container">
+                <img id="modalImg" src="" alt="Imagen del producto" width="400" height="400">
+            </div>
+
+            <h3 id="modalNombre"></h3>
+
+            <div class="modal-info-grid">
+                <p id="modalModelo"></p>
+                <p id="modalColor"></p>
+                <p id="modalCategoria"></p>
+                <p id="modalMarca"></p>
+                <p id="modalMaterial"></p>
+                <p id="modalCapacidad"></p>
+
+                <!-- modalExtra ahora dentro del grid: sus <p> serán items del grid -->
+                <div id="modalExtra" class="modal-extra">
+                    <!-- Aquí se inyectarán:
+                         <p id="modalTipo"></p>
+                         <p id="modalCompartimentos"></p>
+                         <p id="modalAlto"></p>
+                         <p id="modalLargo"></p>
+                         <p id="modalStock"></p>
+                         <p id="modalDisponible"></p>
+                    -->
+                </div>
+            </div>
+
+
+            <div id="modalAdminButtons" class="modal-admin-buttons" style="display:none;">
+                <button id="btnAgregarModal" class="boton-dorado btn-admin btn-add">Agregar</button>
+                <button id="btnEditarModal" class="boton-dorado btn-admin btn-edit">Editar</button>
+                <button id="btnEliminarModal" class="boton-dorado btn-admin btn-delete">Eliminar</button>
+            </div>
+        </div>
+        <div id="modalWhatsapp" class="modal-admin-buttons">
+            <a id="btnWhatsapp" class="boton-dorado btn-admin">
+                <i class="fa-brands fa-whatsapp">  </i>
+
+            </a>
+        </div>
+
+
+    </div>
+
+    <div id="modalAgregar" class="modal-overlay">
+        <div class="modal-box">
+            <button class="modal-close" onclick="cerrarModalCRUD('modalAgregar')">&times;</button>
+            <h2>Agregar Producto</h2>
+
+            <form id="formAgregar" class="modal-form-grid" enctype="multipart/form-data" autocomplete="off">
+
+                <div class="col">
+                    <label>Nombre</label>
+                    <input id="prodNombre" name="nombre" type="text" required>
+                </div>
+
+                <div class="col">
+                    <label>Modelo</label>
+                    <input id="prodModelo" name="modelo" type="text" required>
+                </div>
+
+                <div class="col">
+                    <label>Color</label>
+                    <input id="prodColor" name="color" type="text" required>
+                </div>
+
+                <!-- FK -->
+                <div class="col">
+                    <label>Categoría</label>
+                    <input id="prodCategoria" list="dlCategorias" name="categoriaNombre" placeholder="Elegir o escribir categoría">
+                    <input type="hidden" id="prodIdCategoria" name="id_categoria">
+                    <datalist id="dlCategorias"></datalist>
+                </div>
+
+                <div class="col">
+                    <label>Marca</label>
+                    <input id="prodMarca" list="dlMarcas" name="marcaNombre" placeholder="Elegir o escribir marca">
+                    <input type="hidden" id="prodIdMarca" name="id_marca">
+                    <datalist id="dlMarcas"></datalist>
+                </div>
+
+                <div class="col">
+                    <label>Tipo</label>
+                    <input id="prodTipo" list="dlTipos" name="tipoNombre" placeholder="Elegir o escribir tipo">
+                    <input type="hidden" id="prodIdTipo" name="id_tipo">
+                    <datalist id="dlTipos"></datalist>
+                </div>
+
+                <div class="col">
+                    <label>Material</label>
+                    <input id="prodMaterial" list="dlMateriales" name="materialNombre" placeholder="Elegir o escribir material">
+                    <input type="hidden" id="prodIdMaterial" name="id_material">
+                    <datalist id="dlMateriales"></datalist>
+                </div>
+
+                <div class="col">
+                    <label>Compartimentos</label>
+                    <input id="prodCompartimentos" name="compartimentos" type="number" min="0">
+                </div>
+
+                <div class="col">
+                    <label>Capacidad</label>
+                    <input id="prodCapacidad" name="capacidad" type="text" inputmode="decimal">
+                </div>
+
+                <div class="col">
+                    <label>Alto (cm/mm/m)</label>
+                    <input id="prodAlto" name="alto" type="text" inputmode="decimal">
+                </div>
+
+                <div class="col">
+                    <label>Largo (cm/mm/m)</label>
+                    <input id="prodLargo" name="largo" type="text" inputmode="decimal">
+                </div>
+
+                <div class="col">
+                    <label>Stock</label>
+                    <input id="prodStock" name="stock" type="number" min="0" required>
+                </div>
+
+                <div class="col">
+                    <label>Imagen</label>
+                    <input id="prodImagen" name="imagen" type="file" accept="image/*">
+                </div>
+                <div class="preview-contenedor-editar">
+                    <img id="imgPreviewAgregar" src="" alt="Vista previa">
+                </div>
+
+
+
+            </form>
+
+            <div class="modal-buttons">
+                <button class="btn-cancel" onclick="resetFormAndClose('modalAgregar','formAgregar')">Cancelar</button>
+                <button class="btn-save" onclick="guardarNuevoProducto()">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalEditar" class="modal-overlay">
+        <div class="modal-box">
+            <button class="modal-close" onclick="cerrarModalCRUD('modalEditar')">&times;</button>
+            <h2>Editar Producto</h2>
+
+            <form id="formEditar" class="modal-form-grid" enctype="multipart/form-data" autocomplete="off">
+
+                <input type="hidden" id="prodIdEditar" name="id_producto">
+
+                <!-- FK IDs ocultos -->
+                <input type="hidden" id="prodIdCategoriaEditar" name="id_categoria">
+                <input type="hidden" id="prodIdMarcaEditar" name="id_marca">
+                <input type="hidden" id="prodIdTipoEditar" name="id_tipo">
+                <input type="hidden" id="prodIdMaterialEditar" name="id_material">
+
+                <div class="col">
+                    <label>Nombre</label>
+                    <input id="prodNombreEditar" name="nombre" type="text" required>
+                </div>
+
+                <div class="col">
+                    <label>Modelo</label>
+                    <input id="prodModeloEditar" name="modelo" type="text" required>
+                </div>
+
+                <div class="col">
+                    <label>Color</label>
+                    <input id="prodColorEditar" name="color" type="text" required>
+                </div>
+
+                <!-- FK -->
+                <div class="col">
+                    <label>Categoría</label>
+                    <input id="prodCategoriaEditar" list="dlCategoriasEditar" name="categoriaNombre">
+                    <datalist id="dlCategoriasEditar"></datalist>
+                </div>
+
+                <div class="col">
+                    <label>Marca</label>
+                    <input id="prodMarcaEditar" list="dlMarcasEditar" name="marcaNombre">
+                    <datalist id="dlMarcasEditar"></datalist>
+                </div>
+
+                <div class="col">
+                    <label>Tipo</label>
+                    <input id="prodTipoEditar" list="dlTiposEditar" name="tipoNombre">
+                    <datalist id="dlTiposEditar"></datalist>
+                </div>
+
+                <div class="col">
+                    <label>Material</label>
+                    <input id="prodMaterialEditar" list="dlMaterialesEditar" name="materialNombre">
+                    <datalist id="dlMaterialesEditar"></datalist>
+                </div>
+
+                <div class="col">
+                    <label>Compartimentos</label>
+                    <input id="prodCompartimentosEditar" name="compartimentos" type="number" min="0">
+                </div>
+
+                <div class="col">
+                    <label>Capacidad</label>
+                    <input id="prodCapacidadEditar" name="capacidad" type="text" inputmode="decimal">
+                </div>
+
+                <div class="col">
+                    <label>Alto</label>
+                    <input id="prodAltoEditar" name="alto" type="text" inputmode="decimal">
+                </div>
+
+                <div class="col">
+                    <label>Largo</label>
+                    <input id="prodLargoEditar" name="largo" type="text" inputmode="decimal">
+                </div>
+
+                <div class="col">
+                    <label>Stock</label>
+                    <input id="prodStockEditar" name="stock" type="number" min="0" required>
+                </div>
+
+                <div class="col">
+                    <label>Imagen</label>
+                    <input id="prodImagenEditar" name="imagen" type="file" accept="image/*">
+                </div>
+
+                <div class="preview-contenedor-editar">
+                    <img id="imgPreviewEditar" src="" alt="Vista previa">
+                </div>
+
+
+
+            </form>
+
+            <div class="modal-buttons">
+                <button class="btn-cancel" onclick="resetFormAndClose('modalEditar','formEditar')">Cancelar</button>
+                <button class="btn-save" onclick="guardarEdicionProducto()">Guardar Cambios</button>
+            </div>
+        </div>
+    </div>
+
+
+
+    <div id="modalEliminar" class="modal-overlay" aria-hidden="true">
+        <div class="modal-box modal-delete">
+            <button class="modal-close" onclick="cerrarModalCRUD('modalEliminar')">&times;</button>
+            <h2>¿Eliminar producto?</h2>
+            <p id="prodTextoEliminar">Esta acción no se puede deshacer.</p>
+
+            <div class="modal-buttons">
+                <button onclick="cerrarModalCRUD('modalEliminar')" class="btn-cancel">Cancelar</button>
+                <button onclick="confirmarEliminar()" class="btn-delete">Eliminar</button>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="userModal" class="modal-user" aria-hidden="true">
+        <div class="user-modal-content">
+            <button class="close-user">&times;</button>
+            <h2 class="user-title">Iniciar sesión</h2>
+
+            <form id="loginFormLocal">
+                <label for="loginCorreoLocal" class="sr-only">Correo electrónico</label>
+                <input type="email" id="loginCorreoLocal" placeholder="Correo electrónico" required>
+
+                <label for="loginContrasenaLocal" class="sr-only">Contraseña</label>
+                <input type="password" id="loginContrasenaLocal" placeholder="Contraseña" required>
+
+                <div class="forgot-container">
+                    <a href="#" id="linkOlvidaste" class="forgot-password">
+                        ¿Olvidaste tu contraseña?
+                    </a>
+                </div>
+
+                <button type="submit" class="btn-user">Iniciar Sesión</button>
+            </form>
+
+
+
+            <hr>
+            <p class="no-account-text">¿No tenés cuenta?</p>
+            <button id="createAccount" class="btn-user secondary">Registrar</button>
+        </div>
+    </div>
+    <div id="modalRecuperar" class="modal-user" style="display:none;">
+        <div class="user-modal-content">
+            <button class="close-user" id="closeRecuperar">&times;</button>
+            <h2 class="user-title">Recuperar contraseña</h2>
+
+            <input type="email" id="recuperarEmail" placeholder="Correo electrónico" required>
+
+            <button id="btnRecuperar" class="btn-user">
+                Enviar enlace
+            </button>
+        </div>
+    </div>
+
+
+    <!-- ======================= FOOTER ======================= -->
+
+    <footer class="footer" id="siteFooter">
+        <div class="footer-icons">
+            <a href="https://maps.app.goo.gl/qqT2RS29RPJqmkZA7" target="_blank" rel="noopener" aria-label="Ubicación">
+                <i class="fa-solid fa-location-dot"></i>
+                <span class="footer-text">25 de Mayo & Jose Mateo Luque — Villa del Rosario, Argentina</span>
+            </a>
+
+            <a href="https://wa.me/5493573692940" target="_blank" rel="noopener" aria-label="WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
+                <span>+5493573692940</span>
+            </a>
+
+            <a href="https://www.instagram.com/delicataeleganza/" target="_blank" rel="noopener" aria-label="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+                <span class="footer-username">@delicataeleganza</span>
+            </a>
+
+            <a href="https://www.facebook.com/delicata.eleganza.3" target="_blank" rel="noopener" aria-label="Facebook">
+                <i class="fa-brands fa-facebook"></i>
+                <span class="footer-username">/delicata.eleganza.3</span>
+            </a>
+
+            <span class="footer-email">
+                <a href="mailto:reflej8@hotmail.com">
+                    <i class="fa-solid fa-envelope"></i> reflej8@hotmail.com
+                </a>
+            </span>
+        </div>
+
+        <p>
+            Dueño: Edgar Albert — © 2025 Delicadeza y Elegancia en cada detalle.
+        </p>
+    </footer>
+
+
+    <!-- Clase para ocultar elementos visualmente pero mantenerlos accesibles -->
+    <style>
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0,0,0,0);
+            white-space: nowrap;
+            border: 0
+        }
+    </style>
+</body>
+</html>
